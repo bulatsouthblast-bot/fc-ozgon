@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ФК Озгон — официальный сайт</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        :root { --red: #c8102e; --red-dark: #9a0b22; --white: #ffffff; --gray-bg: #0d0d0d; --gray-card: #181818; --gray-border: #2a2a2a; --text-muted: #b0b0b0; --font-primary: 'Roboto Condensed', sans-serif; --font-heading: 'Oswald', sans-serif; }
+        body { font-family: var(--font-primary); background: var(--gray-bg); color: var(--white); line-height: 1.7; padding-top: 80px; }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+        .red { color: var(--red); }
+        .section-title { font-family: var(--font-heading); font-size: 2.6rem; text-transform: uppercase; text-align: center; margin-bottom: 3rem; letter-spacing: 2px; font-weight: 600; }
+        .section-title::after { content: ''; display: block; width: 70px; height: 4px; background: var(--red); margin: 8px auto 0; }
+        .header { background: rgba(13,13,13,0.97); padding: 14px 0; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 2px solid var(--red); backdrop-filter: blur(8px); }
+        .header-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; }
+        .logo-icon { font-size: 1.8rem; }
+        .nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .nav a { color: var(--white); text-decoration: none; font-weight: 400; text-transform: uppercase; font-size: 0.85rem; padding: 8px 14px; border-radius: 4px; transition: 0.25s; letter-spacing: 0.5px; font-weight: 500; }
+        .nav a:hover, .nav a.active { background: var(--red); color: var(--white); }
+        .nav a i { margin-right: 6px; font-size: 0.9rem; }
+        .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .burger span { width: 28px; height: 2.5px; background: var(--white); transition: 0.3s; }
+        .hero { min-height: 92vh; display: flex; align-items: center; position: relative; background: linear-gradient(135deg, #0a0a0a 40%, #1a0505 100%); border-bottom: 3px solid var(--red); }
+        .hero-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, rgba(200,16,46,0.12) 0%, transparent 70%); }
+        .hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0; }
+        .hero-badge { display: inline-block; background: var(--red); padding: 6px 22px; border-radius: 30px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+        .hero-title { font-family: var(--font-heading); font-size: 4.8rem; line-height: 1.1; text-transform: uppercase; margin: 18px 0 12px; }
+        .hero-sub { font-size: 1.2rem; color: #c0c0c0; max-width: 500px; font-weight: 300; }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 30px; }
+        .btn-primary { background: var(--red); color: var(--white); padding: 14px 38px; border: none; border-radius: 50px; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; text-decoration: none; display: inline-block; transition: 0.3s; cursor: pointer; letter-spacing: 1px; }
+        .btn-primary:hover { background: var(--red-dark); transform: scale(1.03); box-shadow: 0 0 30px rgba(200,16,46,0.35); }
+        .btn-secondary { background: transparent; color: var(--white); padding: 14px 38px; border: 2px solid var(--white); border-radius: 50px; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; text-decoration: none; display: inline-block; transition: 0.3s; letter-spacing: 1px; }
+        .btn-secondary:hover { background: var(--white); color: var(--gray-bg); }
+        .hero-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; background: rgba(255,255,255,0.04); padding: 30px 28px; border-radius: 16px; border: 1px solid rgba(200,16,46,0.2); backdrop-filter: blur(4px); }
+        .stat-item { text-align: center; }
+        .stat-num { font-family: var(--font-heading); font-size: 2.6rem; font-weight: 700; color: var(--red); display: block; }
+        .stat-label { font-size: 0.85rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; }
+        .news { padding: 80px 0; background: var(--gray-bg); }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .news-card { background: var(--gray-card); border-radius: 12px; overflow: hidden; border: 1px solid var(--gray-border); transition: 0.3s; }
+        .news-card:hover { transform: translateY(-6px); border-color: var(--red); }
+        .news-img { height: 180px; background: linear-gradient(135deg, #2a0a0a, #1a1a1a); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; color: var(--red); }
+        .news-body { padding: 20px 22px 26px; }
+        .news-date { color: var(--red); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .news-body h3 { font-family: var(--font-heading); font-size: 1.2rem; margin: 8px 0 10px; }
+        .news-body p { color: var(--text-muted); font-size: 0.95rem; }
+        .news-body a { color: var(--red); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 12px; }
+        .gallery { padding: 80px 0; background: var(--gray-card); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+        .gallery-item { aspect-ratio: 4/3; background: linear-gradient(145deg, #2a2a2a, #1a1a1a); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #555; border: 1px solid var(--gray-border); transition: 0.3s; cursor: pointer; }
+        .gallery-item:hover { border-color: var(--red); transform: scale(1.02); }
+        .team { padding: 80px 0; background: var(--gray-bg); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; }
+        .player-card { background: var(--gray-card); padding: 28px 16px 22px; border-radius: 12px; text-align: center; border: 1px solid var(--gray-border); transition: 0.3s; }
+        .player-card:hover { border-color: var(--red); transform: scale(1.03); }
+        .player-photo { width: 90px; height: 90px; border-radius: 50%; background: #2a2a2a; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; color: var(--red); border: 2px solid var(--red); }
+        .player-card h4 { font-family: var(--font-heading); font-size: 1.1rem; }
+        .player-role { color: var(--red); font-size: 0.85rem; font-weight: 400; }
+        .player-number { display: inline-block; background: var(--red); color: var(--white); padding: 0 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-top: 6px; }
+        .matches { padding: 80px 0; background: var(--gray-card); }
+        .matches-list { display: flex; flex-direction: column; gap: 16px; }
+        .match-row { background: var(--gray-bg); padding: 18px 24px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-left: 4px solid var(--red); }
+        .match-row .date { color: var(--red); font-weight: 600; min-width: 120px; }
+        .match-row .teams { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 500; }
+        .match-row .teams span { margin: 0 10px; }
+        .match-row .location { color: var(--text-muted); font-size: 0.9rem; }
+        .match-row .btn-sm { background: var(--red); color: var(--white); padding: 6px 22px; border-radius: 30px; text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: 0.2s; }
+        .match-row .btn-sm:hover { background: var(--red-dark); }
+        .tickets { padding: 80px 0; background: var(--gray-bg); }
+        .ticket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+        .ticket-card { background: var(--gray-card); padding: 30px 24px; border-radius: 14px; border: 1px solid var(--gray-border); text-align: center; transition: 0.3s; }
+        .ticket-card:hover { border-color: var(--red); }
+        .ticket-card .price { font-family: var(--font-heading); font-size: 2.2rem; color: var(--red); }
+        .ticket-card .price small { font-size: 1rem; color: var(--text-muted); }
+        .ticket-card .btn-primary { margin-top: 16px; width: 100%; }
+        .club { padding: 80px 0; background: var(--gray-card); }
+        .club-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .club-content p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 16px; }
+        .club-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .club-stat { background: var(--gray-bg); padding: 20px; border-radius: 10px; text-align: center; }
+        .club-stat .num { font-family: var(--font-heading); font-size: 2rem; color: var(--red); }
+        .fans { padding: 80px 0; background: var(--gray-bg); }
+        .fans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .fan-card { background: var(--gray-card); padding: 30px 22px; border-radius: 12px; border: 1px solid var(--gray-border); text-align: center; }
+        .fan-card i { font-size: 2.8rem; color: var(--red); margin-bottom: 12px; }
+        .fan-card h4 { font-family: var(--font-heading); font-size: 1.2rem; }
+        .footer { background: var(--gray-bg); padding: 36px 0 28px; border-top: 1px solid var(--gray-border); text-align: center; color: #777; font-size: 0.9rem; }
+        .footer .socials { display: flex; justify-content: center; gap: 20px; margin-bottom: 16px; }
+        .footer .socials a { color: #888; font-size: 1.4rem; transition: 0.2s; }
+        .footer .socials a:hover { color: var(--red); }
+        @media (max-width: 992px) { .hero-content { grid-template-columns: 1fr; } .hero-title { font-size: 3.6rem; } .club-content { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .nav { display: none; flex-direction: column; background: var(--gray-bg); position: absolute; top: 70px; left: 0; width: 100%; padding: 20px 24px; gap: 6px; border-bottom: 2px solid var(--red); } .nav.active { display: flex; } .burger { display: flex; } .hero-stats { grid-template-columns: 1fr 1fr; } .match-row { flex-direction: column; align-items: stretch; gap: 8px; } .section-title { font-size: 2rem; } }
+        @media (max-width: 480px) { .hero-title { font-size: 2.6rem; } .hero-stats { grid-template-columns: 1fr; } .team-grid { grid-template-columns: 1fr 1fr; } .gallery-grid { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+<header class="header" id="header">
+    <div class="container header-container">
+        <div class="logo"><span class="logo-icon"><i class="fas fa-futbol"></i></span><span class="logo-text">ФК <span class="red">ОЗГОН</span></span></div>
+        <nav class="nav" id="nav">
+            <a href="#news" class="active"><i class="fas fa-newspaper"></i> Новости</a>
+            <a href="#gallery"><i class="fas fa-images"></i> Фотогалерея</a>
+            <a href="#team"><i class="fas fa-users"></i> Команда</a>
+            <a href="#matches"><i class="fas fa-calendar-alt"></i> Матчи</a>
+            <a href="#tickets"><i class="fas fa-ticket-alt"></i> Билеты</a>
+            <a href="#club"><i class="fas fa-info-circle"></i> Клуб</a>
+            <a href="#fans"><i class="fas fa-flag"></i> Болельщикам</a>
+        </nav>
+        <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+</header>
+<section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="hero-text">
+            <span class="hero-badge"><i class="fas fa-shield-alt"></i> Кыргызстан, Ошская область</span>
+            <h1 class="hero-title">ФК <span class="red">Озгон</span></h1>
+            <p class="hero-sub">Профессиональный футбольный клуб из города Озгон. История, традиции, победы.</p>
+            <div class="hero-buttons">
+                <a href="#tickets" class="btn-primary"><i class="fas fa-ticket-alt"></i> Купить билет</a>
+                <a href="#club" class="btn-secondary"><i class="fas fa-chevron-right"></i> О клубе</a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="news" id="news">
+    <div class="container">
+        <h2 class="section-title">Новости клуба</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img"><i class="fas fa-trophy"></i></div>
+                <div class="news-body">
+                    <span class="news-date">25 июля 2026</span>
+                    <h3>Победа над «Алаем» в дерби</h3>
+                    <p>ФК Озгон одержал волевую победу над принципиальным соперником со счётом 3:2. Голы забили Алишер Беков (дубль) и Руслан Садыков.</p>
+                    <a href="#">Подробнее <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img"><i class="fas fa-user-plus"></i></div>
+                <div class="news-body">
+                    <span class="news-date">18 июля 2026</span>
+                    <h3>Новый контракт с капитаном</h3>
+                    <p>Эрмек Ташов продлил соглашение с клубом до 2029 года. Защитник остаётся верен «Озгону» на протяжении 7 сезонов.</p>
+                    <a href="#">Подробнее <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img"><i class="fas fa-handshake"></i></div>
+                <div class="news-body">
+                    <span class="news-date">10 июля 2026</span>
+                    <h3>Спонсорское соглашение с «Кумтор»</h3>
+                    <p>Клуб заключил двухлетнее партнёрство с горнорудной компанией. Логотип появится на форме команды с нового сезона.</p>
+                    <a href="#">Подробнее <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gallery" id="gallery">
+    <div class="container">
+        <h2 class="section-title">Фотогалерея</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><i class="fas fa-image"></i></div>
+            <div class="gallery-item"><i class="fas fa-image"></i></div>
+            <div class="gallery-item"><i class="fas fa-image"></i></div>
+            <div class="gallery-item"><i class="fas fa-image"></i></div>
+            <div class="gallery-item"><i class="fas fa-image"></i></div>
+            <div class="gallery-item"><i class="fas fa-image"></i></div>
+        </div>
+    </div>
+</section>
+<section class="team" id="team">
+    <div class="container">
+        <h2 class="section-title">Основной состав</h2>
+        <div class="team-grid">
+            <div class="player-card"><div class="player-photo"><i class="fas fa-user"></i></div><h4>Азамат Каримов</h4><span class="player-role">Вратарь</span><span class="player-number">№1</span></div>
+            <div class="player-card"><div class="player-photo"><i class="fas fa-user"></i></div><h4>Эрмек Ташов (К)</h4><span class="player-role">Защитник</span><span class="player-number">№4</span></div>
+            <div class="player-card"><div class="player-photo"><i class="fas fa-user"></i></div><h4>Руслан Садыков</h4><span class="player-role">Полузащитник</span><span class="player-number">№10</span></div>
+            <div class="player-card"><div class="player-photo"><i class="fas fa-user"></i></div><h4>Алишер Беков</h4><span class="player-role">Нападающий</span><span class="player-number">№9</span></div>
+            <div class="player-card"><div class="player-photo"><i class="fas fa-user"></i></div><h4>Тимур Абдуллаев</h4><span class="player-role">Защитник</span><span class="player-number">№3</span></div>
+            <div class="player-card"><div class="player-photo"><i class="fas fa-user"></i></div><h4>Элдияр Маматов</h4><span class="player-role">Полузащитник</span><span class="player-number">№8</span></div>
+        </div>
+    </div>
+</section>
+<section class="matches" id="matches">
+    <div class="container">
+        <h2 class="section-title">Календарь матчей</h2>
+        <div class="matches-list">
+            <div class="match-row"><span class="date"><i class="far fa-calendar-alt"></i> 28 июля, 19:00</span><span class="teams">ФК Озгон <span class="red">vs</span> Алай</span><span class="location"><i class="fas fa-map-marker-alt"></i> Центральный стадион, Озгон</span><a href="#tickets" class="btn-sm">Билеты</a></div>
+            <div class="match-row"><span class="date"><i class="far fa-calendar-alt"></i> 3 августа, 17:30</span><span class="teams">Дордой <span class="red">vs</span> ФК Озгон</span><span class="location"><i class="fas fa-map-marker-alt"></i> Стадион им. Д. Садырбаева</span><a href="#tickets" class="btn-sm">Билеты</a></div>
+            <div class="match-row"><span class="date"><i class="far fa-calendar-alt"></i> 10 августа, 20:00</span><span class="teams">ФК Озгон <span class="red">vs</span> Абдыш-Ата</span><span class="location"><i class="fas fa-map-marker-alt"></i> Центральный стадион, Озгон</span><a href="#tickets" class="btn-sm">Билеты</a></div>
+            <div class="match-row"><span class="date"><i class="far fa-calendar-alt"></i> 17 августа, 18:00</span><span class="teams">Нефтчи <span class="red">vs</span> ФК Озгон</span><span class="location"><i class="fas fa-map-marker-alt"></i> Стадион «Нефтяник»</span><a href="#tickets" class="btn-sm">Билеты</a></div>
+        </div>
+    </div>
+</section>
+<section class="tickets" id="tickets">
+    <div class="container">
+        <h2 class="section-title">Билеты на матчи</h2>
+        <div class="ticket-grid">
+            <div class="ticket-card"><i class="fas fa-chair" style="font-size:2.5rem;color:var(--red);"></i><h4>Западная трибуна</h4><div class="price">250 <small>сом</small></div><a href="#" class="btn-primary" style="display:inline-block;padding:10px 20px;font-size:0.9rem;">Заказать</a></div>
+            <div class="ticket-card"><i class="fas fa-chair" style="font-size:2.5rem;color:var(--red);"></i><h4>Восточная трибуна</h4><div class="price">350 <small>сом</small></div><a href="#" class="btn-primary" style="display:inline-block;padding:10px 20px;font-size:0.9rem;">Заказать</a></div>
+            <div class="ticket-card"><i class="fas fa-crown" style="font-size:2.5rem;color:var(--red);"></i><h4>VIP-ложа</h4><div class="price">800 <small>сом</small></div><a href="#" class="btn-primary" style="display:inline-block;padding:10px 20px;font-size:0.9rem;">Заказать</a></div>
+        </div>
+    </div>
+</section>
+<section class="club" id="club">
+    <div class="container">
+        <h2 class="section-title">О клубе</h2>
+        <div class="club-content">
+            <div><p><strong>ФК «Озгон»</strong> — профессиональный футбольный клуб из города Озгон, Ошская область, Кыргызстан. Основан в <strong>2008 году</strong>.</p><p>Команда выступает в высшей лиге чемпионата Кыргызстана. Домашние матчи проводит на Центральном стадионе города Озгон, вмещающем 4 500 зрителей.</p><p>Клуб гордится своей академией, воспитавшей более 30 игроков для национальных сборных разных возрастов.</p><a href="#" class="btn-primary" style="display:inline-block;margin-top:12px;padding:12px 32px;font-size:0.9rem;">История клуба</a></div>
+            <div class="club-stats"><div class="club-stat"><div class="num">2025</div><span>Год основания</span></div></div>
+        </div>
+    </div>
+</section>
+<section class="fans" id="fans">
+    <div class="container">
+        <h2 class="section-title">Болельщикам</h2>
+        <div class="fans-grid">
+            <div class="fan-card"><i class="fas fa-users"></i><h4>Фан-клуб «Озгон-Юг»</h4><p style="color:var(--text-muted);font-size:0.95rem;">Присоединяйся к официальному фан-движению. Выезды, баннеры, поддержка.</p></div>
+            <div class="fan-card"><i class="fas fa-store"></i><h4>Магазин атрибутики</h4><p style="color:var(--text-muted);font-size:0.95rem;">Фирменные шарфы, футболки, значки и другая продукция с символикой клуба.</p></div>
+            <div class="fan-card"><i class="fas fa-tv"></i><h4>Трансляции</h4><p style="color:var(--text-muted);font-size:0.95rem;">Все домашние матчи в прямом эфире на местном телевидении и YouTube-канале.</p></div>
+            <div class="fan-card"><i class="fas fa-tshirt"></i><h4>Сезонный абонемент</h4><p style="color:var(--text-muted);font-size:0.95rem;">Абонемент на все домашние матчи сезона со скидкой 20%.</p></div>
+        </div>
+    </div>
+</section>
+<footer class="footer">
+    <div class="container">
+        <div class="socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+        </div>
+        <p style="margin-bottom:6px;">© 2026 ФК «Озгон» — официальный сайт</p>
+        <p>г. Озгон, Ошская область, Кыргызстан</p>
+    </div>
+</footer>
+<script>
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    burger.addEventListener('click', () => nav.classList.toggle('active'));
+    document.querySelectorAll('.nav a').forEach(link => {
+        link.addEventListener('click', () => nav.classList.remove('active'));
+    });
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120;
+            if (scrollY >= sectionTop) current = section.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
